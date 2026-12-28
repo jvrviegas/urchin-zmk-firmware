@@ -104,14 +104,15 @@
             hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 32 33>;
         };
 
-        // Activate immediately so combos see Game Space even during the tap window.
+        // Match home row timing without restricting shortcuts to the opposite hand.
         game_space: game_space {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&mo>, <&kp>;
-            tapping-term-ms = <150>;
-            flavor = "hold-preferred";
-            hold-while-undecided;
+            tapping-term-ms = <220>;
+            quick-tap-ms = <125>;
+            require-prior-idle-ms = <90>;
+            flavor = "balanced";
         };
 
         CustomLT: CustomLT {
