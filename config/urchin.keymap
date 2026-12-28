@@ -201,11 +201,11 @@
         // Game Lower (hold LOWER while Game mode is on)
         //
         // ╭───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────╮
-        // │  ESC  │   F5  │   F6  │   F7  │   F8  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
+        // │   F1  │   F2  │   F3  │   F4  │   F5  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
         // ├───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┤
-        // │ ALT+Q │   F1  │   F2  │   F3  │   F4  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
+        // │   F6  │   F7  │   F8  │   F9  │  F10  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
         // ├───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┤
-        // │ ALT+A │ ALT+S │ ALT+E │   F9  │  F10  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
+        // │ ALT+A │ ALT+S │ ALT+E │ ALT+Q │  ESC  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
         // ╰───────┴───────┴───────┴───────┴───────╯   ╰───────┴───────┴───────┴───────┴───────╯
         //               ╭────────────┬────────────╮   ╭────────────┬────────────╮
         //               │     ~      │     ~      │   │     ~      │     ~      │
@@ -214,9 +214,9 @@
         game_lower_layer {
             display-name = "GmLower";
             bindings = <
-                &kp ESC     &kp F5      &kp F6      &kp F7  &kp F8     &trans  &trans  &trans  &trans  &trans
-                &kp LA(Q)   &kp F1      &kp F2      &kp F3  &kp F4     &trans  &trans  &trans  &trans  &trans
-                &kp LA(A)   &kp LA(S)   &kp LA(E)   &kp F9  &kp F10    &trans  &trans  &trans  &trans  &trans
+                &kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &trans  &trans  &trans  &trans  &trans
+                &kp F6     &kp F7     &kp F8     &kp F9     &kp F10    &trans  &trans  &trans  &trans  &trans
+                &kp LA(A)  &kp LA(S)  &kp LA(E)  &kp LA(Q)  &kp ESC    &trans  &trans  &trans  &trans  &trans
                                         &trans      &trans             &trans  &trans
             >;
         };
