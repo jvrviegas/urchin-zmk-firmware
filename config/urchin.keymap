@@ -3,8 +3,8 @@
 
 // Layer diagrams: "TAP/HOLD" = tap for the first, hold for the second,
 // "~" = transparent (falls through to Base), blank = does nothing.
-// Combos (press together): Q+W = TAB (not in Game Lower), U+Y = `, Y+; = DEL, ,+. = '
-// Game mode: toggled from Device. While on, holding LOWER gives Game Lower instead of Lower.
+// Combos (press together): Q+W = TAB (not in Game Space), U+Y = `, Y+; = DEL, ,+. = '
+// Game mode: toggled from Device. While on, hold Space for shortcuts. Lower keeps its number row.
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -14,7 +14,7 @@
 #define LOWER 1
 #define RAISE 2
 #define GAME 3
-#define GAME_LOWER 4
+#define GAME_SPACE 4
 #define DEVICE 5
 
 / {
@@ -104,6 +104,16 @@
             hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 32 33>;
         };
 
+        // Activate immediately so combos see Game Space even during the tap window.
+        game_space: game_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            tapping-term-ms = <150>;
+            flavor = "hold-preferred";
+            hold-while-undecided;
+        };
+
         CustomLT: CustomLT {
             compatible = "zmk,behavior-hold-tap";
             label = "CUSTOMLT";
@@ -187,18 +197,18 @@
             >;
         };
 
-        // Game (toggled from Device) - changes nothing by itself, only switches LOWER to Game Lower
+        // Game (toggled from Device): tap Space to type, hold it for shortcuts.
         game_layer {
             display-name = "Game";
             bindings = <
                 &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-                                &trans  &trans                    &trans  &trans
+                                &trans  &game_space GAME_SPACE SPACE                    &trans  &trans
             >;
         };
 
-        // Game Lower (hold LOWER while Game mode is on)
+        // Game Space (hold Space while Game mode is on)
         //
         // ╭───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────╮
         // │   F1  │   F2  │   F3  │   F4  │   F5  │   │   ~   │   ~   │   ~   │   ~   │   ~   │
@@ -210,9 +220,8 @@
         //               ╭────────────┬────────────╮   ╭────────────┬────────────╮
         //               │     ~      │     ~      │   │     ~      │     ~      │
         //               ╰────────────┴────────────╯   ╰────────────┴────────────╯
-        // "~" here falls through to Lower (right half keeps numbers, arrows, F11, F12).
-        game_lower_layer {
-            display-name = "GmLower";
+        game_space_layer {
+            display-name = "GmSpace";
             bindings = <
                 &kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &trans  &trans  &trans  &trans  &trans
                 &kp F6     &kp F7     &kp F8     &kp F9     &kp F10    &trans  &trans  &trans  &trans  &trans
@@ -252,11 +261,6 @@
 
     conditional_layers {
         compatible = "zmk,conditional-layers";
-
-        game_lower {
-            if-layers = <LOWER GAME>;
-            then-layer = <GAME_LOWER>;
-        };
 
         device {
             if-layers = <LOWER RAISE>;
